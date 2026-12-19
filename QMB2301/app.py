@@ -280,7 +280,7 @@ if user_input := st.chat_input("Ask Maya a question…"):
                     system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                     messages=st.session_state.messages,
                 )
-                reply = response.content[0].text
+                reply = "".join(b.text for b in response.content if b.type == "text").strip() or "Maya couldn't produce an answer this time. Please try rephrasing your question."
             except anthropic.RateLimitError:
                 reply = "Maya is a little overwhelmed right now — too many requests at once. Please wait a moment and try again."
             except anthropic.APIStatusError as e:
