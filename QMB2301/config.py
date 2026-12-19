@@ -18,5 +18,6 @@ END_DATE   = date(2027, 5, 14)    # One day after the retake deadline (May 13)
 RESOURCES_PATH = "QMB2301"
 
 # ─── Model ─────────────────────────────────────────────────────────────────────
-MODEL      = "claude-haiku-4-5-20251001"
-MAX_TOKENS = 2500
+MODEL      = "claude-haiku-5-5"
+MAX_TOKENS = 16000   # includes thinking; answer length is set by the prompt
+EFFORT     = "high"  # strict rule-following for a tutor
